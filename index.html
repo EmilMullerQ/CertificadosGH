@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificados y reconocimientos</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+        header {
+            grid-column: 1 / -1;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            color: #1a365d;
+        }
+        .pdf-list {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            list-style: none;
+            margin: 0;
+        }
+        .pdf-item {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .pdf-item:last-child {
+            border-bottom: none;
+        }
+        .pdf-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+        }
+        .btn-view {
+            background-color: #3182ce;
+            color: white;
+        }
+        .btn-view:hover {
+            background-color: #2b6cb0;
+        }
+        .btn-download {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        .btn-download:hover {
+            background-color: #cbd5e0;
+        }
+        .viewer-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            flex-grow: 1;
+        }
+        .placeholder-text {
+            color: #718096;
+            text-align: center;
+            margin-top: 100px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Certificados y documentos academicos</h1>
+    </header>
+
+    <ul class="pdf-list">
+        <li class="pdf-item">
+            <span class="pdf-name">📄 Excel 2013 Academic</span>
+            <div class="actions">
+                <button class="btn btn-view" onclick="viewPdf('assets/Excel2013.pdf')">Ver</button>
+                <a class="btn btn-download" href="assets/Excel2013.pdf" download>Descargar</a>
+            </div>
+        </li>
+        <li class="pdf-item">
+            <span class="pdf-name">📄 Historial Academico: Licenciatura</span>
+            <div class="actions">
+                <button class="btn btn-view" onclick="viewPdf('assets/HistorialAcademicoLicenciatura.pdf')">Ver</button>
+                <a class="btn btn-download" href="assets/HistorialAcademicoLicenciatura.pdf" download>Descargar</a>
+            </div>
+        </li>
+        <li class="pdf-item">
+            <span class="pdf-name">📄 Inicio De Titulación: Licenciatura</span>
+            <div class="actions">
+                <button class="btn btn-view" onclick="viewPdf('assets/InicioDeTit.pdf')">Ver</button>
+                <a class="btn btn-download" href="assets/InicioDeTit.pdf" download>Descargar</a>
+            </div>
+        </li>
+        <li class="pdf-item">
+            <span class="pdf-name">📄 Cursos de programación</span>
+            <div class="actions">
+                <button class="btn btn-view" onclick="viewPdf('assets/CursosProg.pdf')">Ver</button>
+                <a class="btn btn-download" href="assets/CursosProg.pdf" download>Descargar</a>
+            </div>
+        </li>
+    </ul>
+
+    <div class="viewer-container">
+        <div id="viewer-content">
+            <p class="placeholder-text">Da click en "Ver" para visualizar un archivo aquí.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function viewPdf(pdfUrl) {
+        const container = document.getElementById('viewer-content');
+        // Using an iframe native browser PDF renderer to embed the document
+        container.innerHTML = `<iframe src="${pdfUrl}" title="PDF Preview"></iframe>`;
+    }
+</script>
+
+</body>
+</html>
